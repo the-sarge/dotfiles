@@ -19,18 +19,21 @@ cd ~/.dotfiles
 # 3. Stow the packages you want (or all of them)
 for pkg in bash zsh git ssh tmux helix nvim zellij smug \
            starship broot btop ccstatusline gh ghostty \
-           agents claude codex; do
+           claude codex; do
   stow "$pkg"
 done
+
+# 4. Stow agents unfolded, so ~/.agents stays a real folder that agent skills can live in
+stow --no-folding --ignore='\.DS_Store' agents
 ```
 
 Stow will refuse if a target file already exists and isn't owned by stow.
 Resolve by either deleting the existing file or moving it into the package
 first (see `bin/migrate-config-to-stow.sh` for the pattern).
 
-## Canonical agent skills
+## Agent skills
 
-Skills maintained in `the-sarge/skills` are linked from `agents/.agents/skills/` to `~/code/github.com/the-sarge/skills/`, including `_shared`. Clone that repository at this path before using the stowed skills, and keep its checkout current. The relative links assume this dotfiles checkout is at `~/.dotfiles`; they may be unresolved inside a development worktree. Edit shared skills in the skills repository. Skills that exist only in dotfiles remain ordinary directories here.
+Dotfiles carries no agent skills. Every skill comes from [`the-sarge/skills`](https://github.com/the-sarge/skills): clone it to `~/code/github.com/the-sarge/skills` and run its `scripts/install-skills.sh --apply` to link the skills into `~/.agents/skills` and `~/.claude/skills`; `scripts/install-skills.sh --check` reports drift. Stow `agents` with `--no-folding` (step 4 above) so `~/.agents` is a real folder rather than a link into this repository. The `.DS_Store` ignore keeps a Finder file in the package from blocking the stow when `~/.DS_Store` exists.
 
 ## Packages
 
@@ -45,7 +48,7 @@ Skills maintained in `the-sarge/skills` are linked from `agents/.agents/skills/`
 | `ssh`        | `.ssh/config`                              |
 | `tmux`       | `.tmux.conf` (TPM plugins not tracked)     |
 | `nvim`       | `.viminfo` (legacy)                        |
-| `agents`     | `.agents/` (shared instructions)           |
+| `agents`     | `.agents/AGENTS.md` (shared instructions)  |
 | `claude`     | `.claude/CLAUDE.md` (shared link)          |
 | `codex`      | `.codex/AGENTS.md` (shared link)           |
 
