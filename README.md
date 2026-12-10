@@ -17,14 +17,13 @@ git clone git@github.com:<user>/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 
 # 3. Stow the packages you want (or all of them)
-for pkg in bash zsh git ssh tmux helix nvim zellij smug \
-           starship broot btop ccstatusline gh ghostty \
-           claude codex; do
+for pkg in bash zsh git ssh tmux helix nvim zellij \
+           starship broot btop ccstatusline gh ghostty; do
   stow "$pkg"
 done
 
-# 4. Stow agents unfolded, so ~/.agents stays a real folder that agent skills can live in
-stow --no-folding --ignore='\.DS_Store' agents
+# 4. Stow the agent packages unfolded, so ~/.agents, ~/.claude and ~/.codex stay real folders
+stow --no-folding --ignore='\.DS_Store' agents claude codex
 ```
 
 Stow will refuse if a target file already exists and isn't owned by stow.
@@ -33,7 +32,7 @@ first (see `bin/migrate-config-to-stow.sh` for the pattern).
 
 ## Agent skills
 
-Dotfiles carries no agent skills. Every skill comes from [`the-sarge/skills`](https://github.com/the-sarge/skills): clone it to `~/code/github.com/the-sarge/skills` and run its `scripts/install-skills.sh --apply` to link the skills into `~/.agents/skills` and `~/.claude/skills`; `scripts/install-skills.sh --check` reports drift. Stow `agents` with `--no-folding` (step 4 above) so `~/.agents` is a real folder rather than a link into this repository. The `.DS_Store` ignore keeps a Finder file in the package from blocking the stow when `~/.DS_Store` exists.
+Dotfiles carries no agent skills. Every skill comes from [`the-sarge/skills`](https://github.com/the-sarge/skills): clone it to `~/code/github.com/the-sarge/skills` and run its `scripts/install-skills.sh --apply` to link the skills into `~/.agents/skills` and `~/.claude/skills`; `scripts/install-skills.sh --check` reports drift. Stow `agents`, `claude` and `codex` with `--no-folding` (step 4 above) so `~/.agents`, `~/.claude` and `~/.codex` are real folders rather than links into this repository: the installer only writes into real folders, and the agents keep their own state out of dotfiles. The `.DS_Store` ignore keeps a Finder file in a package from blocking the stow when `~/.DS_Store` exists.
 
 ## Packages
 
