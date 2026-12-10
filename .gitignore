@@ -20,3 +20,6 @@ worktrees/
 *.db-*
 *.sqlite
 *.sqlite-*
+
+# Agent skills come from the-sarge/skills; ignore leftovers from when dotfiles carried them.
+/agents/.agents/skills/
