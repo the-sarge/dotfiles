@@ -25,6 +25,7 @@
 ## Other
 
 - Never narrow the RAS panel without permission.
+- Never override the configured RAS timeout value unless Josh explicitly instructs you to change it.
 - End every stop with a recommendation.
 - Don’t create new gates or budgets without good reason.
 - Update OmniFocus on every issue change.
