@@ -22,8 +22,8 @@ for pkg in bash zsh git ssh tmux helix nvim zellij \
   stow "$pkg"
 done
 
-# 4. Stow the agent packages unfolded, so ~/.agents, ~/.claude and ~/.codex stay real folders
-for pkg in agents claude codex; do
+# 4. Stow the agent packages unfolded, so ~/.agents, ~/.claude, ~/.codex and ~/.gemini stay real folders
+for pkg in agents claude codex gemini; do
   stow --no-folding --ignore='skills' --ignore='\.DS_Store' "$pkg"
 done
 ```
@@ -34,7 +34,7 @@ first (see `bin/migrate-config-to-stow.sh` for the pattern).
 
 ## Agent skills
 
-Dotfiles carries no agent skills. Every skill comes from [`the-sarge/skills`](https://github.com/the-sarge/skills): clone it to `~/code/github.com/the-sarge/skills` and run its `scripts/install-skills.sh --apply` to link the skills into `~/.agents/skills` and `~/.claude/skills`; `scripts/install-skills.sh --check` reports drift. Stow `agents`, `claude` and `codex` with `--no-folding` (step 4 above) so `~/.agents`, `~/.claude` and `~/.codex` are real folders rather than links into this repository: the installer only writes into real folders, and the agents keep their own state out of dotfiles. The `skills` ignore leaves the installer's folders alone even if an old checkout still has files under `agents/.agents/skills/`, and the `.DS_Store` ignore keeps a Finder file in a package from blocking the stow when `~/.DS_Store` exists.
+Dotfiles carries no agent skills. Every skill comes from [`the-sarge/skills`](https://github.com/the-sarge/skills): clone it to `~/code/github.com/the-sarge/skills` and run its `scripts/install-skills.sh --apply` to link the skills into `~/.agents/skills` and `~/.claude/skills`; `scripts/install-skills.sh --check` reports drift. Stow `agents`, `claude`, `codex` and `gemini` with `--no-folding` (step 4 above) so `~/.agents`, `~/.claude`, `~/.codex` and `~/.gemini` are real folders rather than links into this repository: the installer only writes into real folders, and the agents keep their own state out of dotfiles. The `skills` ignore leaves the installer's folders alone even if an old checkout still has files under `agents/.agents/skills/`, and the `.DS_Store` ignore keeps a Finder file in a package from blocking the stow when `~/.DS_Store` exists.
 
 ## Packages
 
@@ -52,6 +52,7 @@ Dotfiles carries no agent skills. Every skill comes from [`the-sarge/skills`](ht
 | `agents`     | `.agents/AGENTS.md` (shared instructions)  |
 | `claude`     | `.claude/CLAUDE.md` (shared link)          |
 | `codex`      | `.codex/AGENTS.md` (shared link)           |
+| `gemini`     | `.gemini/config/AGENTS.md` (shared link)   |
 
 ### Stowed under `~/.config/`
 
